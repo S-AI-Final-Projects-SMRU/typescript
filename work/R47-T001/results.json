@@ -1,0 +1,147 @@
+{
+  "task": "R47-T001",
+  "exercise": "square-root",
+  "verification_status": "passed",
+  "toml_validation": {
+    "valid": true,
+    "before": {
+      "included": 6,
+      "excluded": 0
+    },
+    "after": {
+      "included": 6,
+      "excluded": 0
+    },
+    "uuid_mappings": [
+      {
+        "uuid": "9b748478-7b0a-490c-b87a-609dacf631fd",
+        "description": "root of 1",
+        "included": true,
+        "comment": "Included (active in square-root.test.ts): tests squareRoot(1) === 1, exercising the explicit `if (radicand === 1) return 1` guard in .meta/proof.ci.ts that avoids `Math.floor(1 / 2) = 0` division by zero."
+      },
+      {
+        "uuid": "7d3aa9ba-9ac6-4e93-a18b-2e8b477139bb",
+        "description": "root of 4",
+        "included": true,
+        "comment": "Included: tests squareRoot(4) === 2, exercising the smallest even perfect square > 1 where initial `guess = Math.floor(radicand / 2)` (2) converges immediately in the `Math.floor((guess + radicand / guess) / 2)` loop in .meta/proof.ci.ts."
+      },
+      {
+        "uuid": "6624aabf-3659-4ae0-a1c8-25ae7f33c6ef",
+        "description": "root of 25",
+        "included": true,
+        "comment": "Included: tests squareRoot(25) === 5, exercising an odd perfect square requiring multiple `Math.floor((guess + radicand / guess) / 2)` iterations starting from `Math.floor(25 / 2)` (12) in .meta/proof.ci.ts."
+      },
+      {
+        "uuid": "93beac69-265e-4429-abb1-94506b431f81",
+        "description": "root of 81",
+        "included": true,
+        "comment": null
+      },
+      {
+        "uuid": "fbddfeda-8c4f-4bc4-87ca-6991af35360e",
+        "description": "root of 196",
+        "included": true,
+        "comment": null
+      },
+      {
+        "uuid": "c03d0532-8368-4734-a8e0-f96a9eb7fc1d",
+        "description": "root of 65025",
+        "included": true,
+        "comment": null
+      }
+    ]
+  },
+  "commands_executed": [
+    {
+      "command": "corepack yarn install --no-immutable",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node test-runner.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "expected_test_count": 6,
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "total": 6
+  },
+  "cases": [
+    {
+      "uuid": "9b748478-7b0a-490c-b87a-609dacf631fd",
+      "name": "root of 1",
+      "input": 1,
+      "expected": 1,
+      "actual": 1,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "7d3aa9ba-9ac6-4e93-a18b-2e8b477139bb",
+      "name": "root of 4",
+      "input": 4,
+      "expected": 2,
+      "actual": 2,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "6624aabf-3659-4ae0-a1c8-25ae7f33c6ef",
+      "name": "root of 25",
+      "input": 25,
+      "expected": 5,
+      "actual": 5,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "93beac69-265e-4429-abb1-94506b431f81",
+      "name": "root of 81",
+      "input": 81,
+      "expected": 9,
+      "actual": 9,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "fbddfeda-8c4f-4bc4-87ca-6991af35360e",
+      "name": "root of 196",
+      "input": 196,
+      "expected": 14,
+      "actual": 14,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "c03d0532-8368-4734-a8e0-f96a9eb7fc1d",
+      "name": "root of 65025",
+      "input": 65025,
+      "expected": 255,
+      "actual": 255,
+      "jest_passed": true,
+      "probe_matches": true
+    }
+  ],
+  "learner_stub": {
+    "path": "exercises/practice/square-root/square-root.ts",
+    "sha256_before": "715c54d123c669f5aa313af301352ebfc5523df3e45794c82738913361c751a3",
+    "sha256_after": "715c54d123c669f5aa313af301352ebfc5523df3e45794c82738913361c751a3",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": [],
+  "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+  "stderr": "PASS ./square-root.test.ts\n  Square Root\n    \u2713 root of 1 (1 ms)\n    \u2713 root of 4\n    \u2713 root of 25 (1 ms)\n    \u2713 root of 81\n    \u2713 root of 196\n    \u2713 root of 65025\n\nTest Suites: 1 passed, 1 total\nTests:       6 passed, 6 total\nSnapshots:   0 total\nTime:        0.216 s\nRan all test suites.\n"
+}
