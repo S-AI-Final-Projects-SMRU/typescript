@@ -1,0 +1,82 @@
+{
+  "task": "R47-T010",
+  "exercise": "all-your-base",
+  "verification_status": "passed",
+  "command": "corepack yarn node test-runner.mjs",
+  "exit_code": 0,
+  "expected_test_count": 22,
+  "counts": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "total": 22
+  },
+  "selected_cases": [
+    {
+      "name": "single bit one to decimal",
+      "inputs": {
+        "digits": [
+          1
+        ],
+        "inputBase": 2,
+        "outputBase": 10
+      },
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "name": "binary to single decimal",
+      "inputs": {
+        "digits": [
+          1,
+          0,
+          1
+        ],
+        "inputBase": 2,
+        "outputBase": 10
+      },
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "passed": true
+    },
+    {
+      "name": "single decimal to binary",
+      "inputs": {
+        "digits": [
+          5
+        ],
+        "inputBase": 10,
+        "outputBase": 2
+      },
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "actual": [
+        1,
+        0,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": [],
+  "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+  "stderr": "PASS ./all-your-base.test.ts\n  Converter\n    \u2713 single bit one to decimal (1 ms)\n    \u2713 binary to single decimal\n    \u2713 single decimal to binary\n    \u2713 binary to multiple decimal (1 ms)\n    \u2713 decimal to binary\n    \u2713 trinary to hexadecimal\n    \u2713 hexadecimal to trinary\n    \u2713 15-bit integer\n    \u2713 empty list (4 ms)\n    \u2713 single zero\n    \u2713 multiple zeros\n    \u2713 leading zeros\n    \u2713 negative digit\n    \u2713 invalid positive digit (1 ms)\n    \u2713 first base is one\n    \u2713 second base is one\n    \u2713 first base is zero\n    \u2713 second base is zero\n    \u2713 first base is negative\n    \u2713 second base is negative\n    \u2713 both bases are negative\n    \u2713 wrong output_base base not integer (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       22 passed, 22 total\nSnapshots:   0 total\nTime:        0.246 s\nRan all test suites.\n"
+}
