@@ -1,0 +1,113 @@
+{
+  "task": "R47-T007",
+  "exercise": "space-age",
+  "verification_status": "passed",
+  "toml_counts": {
+    "included": 8,
+    "excluded": 1
+  },
+  "commands_executed": [
+    {
+      "command": "corepack yarn install --no-immutable",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node test-runner.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node --input-type=module -e <age reference probe>",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node --input-type=module -e <ts.createProgram micro-example check>",
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "expected_test_count": 8,
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "total": 8
+  },
+  "named_cases": [
+    {
+      "uuid": "84f609af-5a91-4d68-90a3-9e32d8a5cd34",
+      "name": "age on Earth",
+      "inputs": {
+        "planet": "earth",
+        "seconds": 1000000000
+      },
+      "expected": 31.69,
+      "actual": 31.69,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "ca20c4e9-6054-458c-9312-79679ffab40b",
+      "name": "age on Mercury",
+      "inputs": {
+        "planet": "mercury",
+        "seconds": 2134835688
+      },
+      "expected": 280.88,
+      "actual": 280.88,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "502c6529-fd1b-41d3-8fab-65e03082b024",
+      "name": "age on Venus",
+      "inputs": {
+        "planet": "venus",
+        "seconds": 189839836
+      },
+      "expected": 9.78,
+      "actual": 9.78,
+      "jest_passed": true,
+      "probe_matches": true
+    }
+  ],
+  "micro_examples": {
+    "extracted_from": "exercises/practice/space-age/.docs/hints.md",
+    "valid_example": {
+      "expected": 20,
+      "actual": 20,
+      "diagnostics_count": 0,
+      "passed": true
+    },
+    "uncast_invalid_example": {
+      "expected": "compile-time TypeScript diagnostic",
+      "diagnostics": [
+        {
+          "code": 2345,
+          "message": "Argument of type '\"unknown\"' is not assignable to parameter of type '\"a\" | \"b\"'."
+        }
+      ],
+      "rejected_at_compile_time": true
+    },
+    "type_asserted_pitfall_example": {
+      "expected": "NaN",
+      "actual": "NaN",
+      "diagnostics_count": 0,
+      "passed": true
+    }
+  },
+  "learner_stub": {
+    "path": "exercises/practice/space-age/space-age.ts",
+    "sha256_before": "9b0dfd9680d46933513f429734c59df5196f364074f011503dcb4f19e5c4bd38",
+    "sha256_after": "9b0dfd9680d46933513f429734c59df5196f364074f011503dcb4f19e5c4bd38",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": [],
+  "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+  "stderr": "PASS ./space-age.test.ts\n  Space Age\n    \u2713 age on Earth (1 ms)\n    \u2713 age on Mercury\n    \u2713 age on Venus\n    \u2713 age on Mars\n    \u2713 age on Jupiter\n    \u2713 age on Saturn\n    \u2713 age on Uranus\n    \u2713 age on Neptune\n\nTest Suites: 1 passed, 1 total\nTests:       8 passed, 8 total\nSnapshots:   0 total\nTime:        0.244 s\nRan all test suites.\n"
+}
