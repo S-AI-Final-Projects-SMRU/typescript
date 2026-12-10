@@ -12,11 +12,20 @@
 | `.meta/proof.ci.ts` | Manually maintained | Reference implementation |
 | `.meta/config.json` | Manually maintained | Exercise metadata & file paths |
 
-## Note on Test Generation & Two-Copy Verification
+## Note on Test Generation & Two-Copy Sync Verification
 
 - This TypeScript track has **no per-exercise template or test-file generator** that produces `rotational-cipher.test.ts`. Neither `scripts/sync.mjs` nor `configlet sync` generates `.test.ts` files.
-- Because `rotational-cipher.test.ts` is manually maintained (with no generated timestamp comments), literal test-file regeneration cannot be automated in this repository.
-- Instead, `work/R47-T002/check.py` performs a **deterministic two-copy consistency check**: it prepares two fresh temporary copies of the exercise, enables all `xit`/`xtest` cases, and verifies that all 10 canonical cases in `.meta/tests.toml` align 1-to-1 with the 10 Jest test cases in `rotational-cipher.test.ts` (0 dropped cases).
+- `rotational-cipher.test.ts` is manually maintained, with `.meta/tests.toml` serving as the canonical UUID/description metadata source.
+- To verify the repository's actual sync mechanism meaningfully without pretending to regenerate `.test.ts`, `tools/course_checks/r47-t002.py` (reused by `work/R47-T002/check.py`):
+  1. Runs `ASSIGNMENT=practice/rotational-cipher corepack yarn node scripts/sync.mjs` in **two fresh temporary workspace copies** (`copy_a`, `copy_b`), comparing all synced outputs (`.vscode/*`, `.yarnrc.yml`, `babel.config.cjs`, `eslint.config.mjs`, `jest.config.cjs`, `test-runner.mjs`, `tsconfig.json`, `package.json`, `yarn.lock`) against each other and against their expected sources (`common/*` and `exercise-package.json`).
+  2. Records the before-and-after SHA-256 hash of `rotational-cipher.test.ts` in both copies to demonstrate that `scripts/sync.mjs` leaves the manually maintained test file untouched.
+  3. Validates 1-to-1 alignment between all 10 canonical UUID descriptions in `.meta/tests.toml` and the 10 Jest cases in `rotational-cipher.test.ts` (0 dropped cases).
+
+## Why `test-runner.mjs` Prints `[tests] tstyche: ❌`
+
+- In `exercises/practice/rotational-cipher/test-runner.mjs` (lines 60–64), `[tests] tsc: ✅, tstyche: ❌, jest: ✅,` is a **configuration capability banner** printed before any tests run.
+- It reads `config.custom['flag.tests.tstyche']` from `exercises/practice/rotational-cipher/.meta/config.json`, which is explicitly set to `false` (`"flag.tests.tstyche": false`).
+- Because this flag is `false`, `test-runner.mjs` skips `corepack yarn test:types` altogether. The `❌` symbol means Tstyche type-testing is **intentionally disabled** for this exercise—it is **not** a test failure.
 
 ## Source Mapping for the Three Anchor Cases
 
@@ -28,11 +37,11 @@
 
 ## Reproducing Commands
 
-- Full isolated verification (TOML alignment, two-copy consistency check, `ts.transpileModule` reference probe, and Jest suite):
+- Reusable course check (TOML/test alignment, two-copy `scripts/sync.mjs` check, and Tstyche config check):
+  ```bash
+  python3 tools/course_checks/r47-t002.py
+  ```
+- Complete coursework verification (also runs isolated Jest suite and `ts.transpileModule` probe, writing `work/R47-T002/results.json`):
   ```bash
   python3 work/R47-T002/check.py
-  ```
-- Exercise test runner (used by `check.py` inside an isolated temporary copy with `.meta/proof.ci.ts` substituted and `xit` enabled):
-  ```bash
-  CI=true JEST_WATCH=false corepack yarn node test-runner.mjs
   ```

@@ -58,14 +58,57 @@
       }
     ]
   },
-  "two_copy_comparison": {
-    "note": "rotational-cipher.test.ts is manually maintained (no template generator exists); this check verifies deterministic preparation and 1-to-1 alignment with .meta/tests.toml across two fresh temporary copies.",
-    "identical_prepared_test_files": true,
-    "identical_case_lists": true,
-    "case_count_copy_a": 10,
-    "case_count_copy_b": 10,
+  "sync_and_route_verification": {
+    "sync_entrypoint": "scripts/sync.mjs (ASSIGNMENT=practice/rotational-cipher)",
+    "note": "rotational-cipher.test.ts is manually maintained (no test-file generator exists in this track); scripts/sync.mjs deterministically syncs shared exercise config files from common/ and leaves rotational-cipher.test.ts untouched.",
+    "identical_synced_outputs": true,
+    "synced_files_checked": [
+      ".vscode/extensions.json",
+      ".vscode/settings.json",
+      ".yarnrc.yml",
+      "babel.config.cjs",
+      "eslint.config.mjs",
+      "jest.config.cjs",
+      "package.json",
+      "test-runner.mjs",
+      "tsconfig.json",
+      "yarn.lock"
+    ],
+    "copy_a_commands": [
+      {
+        "command": "corepack yarn install --immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "ASSIGNMENT=practice/rotational-cipher corepack yarn node scripts/sync.mjs",
+        "exit_code": 0
+      }
+    ],
+    "copy_b_commands": [
+      {
+        "command": "corepack yarn install --immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "ASSIGNMENT=practice/rotational-cipher corepack yarn node scripts/sync.mjs",
+        "exit_code": 0
+      }
+    ],
+    "test_file_sha256": {
+      "copy_a_before": "f1b5211114d39c9982278f5b2099069c5c661506b08ecf9f49b9454f4707ac06",
+      "copy_a_after": "f1b5211114d39c9982278f5b2099069c5c661506b08ecf9f49b9454f4707ac06",
+      "copy_b_before": "f1b5211114d39c9982278f5b2099069c5c661506b08ecf9f49b9454f4707ac06",
+      "copy_b_after": "f1b5211114d39c9982278f5b2099069c5c661506b08ecf9f49b9454f4707ac06",
+      "untouched_by_sync": true
+    },
     "missing_canonical_cases": [],
     "extra_test_cases": []
+  },
+  "tstyche_status": {
+    "enabled": false,
+    "config_flag": false,
+    "banner_symbol": "\u274c",
+    "meaning": "Intentionally disabled in .meta/config.json (flag.tests.tstyche = false); test-runner.mjs skips corepack yarn test:types, so 'tstyche: \u274c' is a capability indicator, not a test failure."
   },
   "commands_executed": [
     {
@@ -141,5 +184,5 @@
   },
   "errors": [],
   "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
-  "stderr": "PASS ./rotational-cipher.test.ts\n  RotationalCipher\n    \u2713 rotate a by 1 (1 ms)\n    \u2713 rotate a by 26, same output as input\n    \u2713 rotate a by 0, same output as input\n    \u2713 rotate m by 13\n    \u2713 rotate n by 13 with wrap around alphabet\n    \u2713 rotate capital letters\n    \u2713 rotate spaces\n    \u2713 rotate numbers (1 ms)\n    \u2713 rotate punctuation\n    \u2713 rotate all letters\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        0.217 s\nRan all test suites.\n"
+  "stderr": "PASS ./rotational-cipher.test.ts\n  RotationalCipher\n    \u2713 rotate a by 1 (1 ms)\n    \u2713 rotate a by 26, same output as input\n    \u2713 rotate a by 0, same output as input\n    \u2713 rotate m by 13\n    \u2713 rotate n by 13 with wrap around alphabet\n    \u2713 rotate capital letters (1 ms)\n    \u2713 rotate spaces\n    \u2713 rotate numbers\n    \u2713 rotate punctuation\n    \u2713 rotate all letters\n\nTest Suites: 1 passed, 1 total\nTests:       10 passed, 10 total\nSnapshots:   0 total\nTime:        0.221 s\nRan all test suites.\n"
 }
