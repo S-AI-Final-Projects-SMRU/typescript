@@ -1,0 +1,142 @@
+{
+  "task": "R47-T008",
+  "exercise": "bank-account",
+  "verification_status": "passed",
+  "metadata_validation": {
+    "valid": true,
+    "declared": {
+      "solution": [
+        "bank-account.ts"
+      ],
+      "test": [
+        "bank-account.test.ts"
+      ],
+      "example": [
+        ".meta/proof.ci.ts"
+      ]
+    },
+    "editor_files": [
+      ".vscode/extensions.json",
+      ".vscode/settings.json"
+    ]
+  },
+  "negative_fixtures": [
+    {
+      "fixture": "missing_reference",
+      "mutated_field": "files.example",
+      "mutated_value": [
+        ".meta/missing-proof.ci.ts"
+      ],
+      "failed_as_expected": true,
+      "errors": [
+        "Declared file in files.example does not exist: '.meta/missing-proof.ci.ts'"
+      ]
+    },
+    {
+      "fixture": "missing_test",
+      "mutated_field": "files.test",
+      "mutated_value": [
+        "missing.test.ts"
+      ],
+      "failed_as_expected": true,
+      "errors": [
+        "Declared file in files.test does not exist: 'missing.test.ts'"
+      ]
+    },
+    {
+      "fixture": "outside_exercise_path",
+      "mutated_field": "files.solution",
+      "mutated_value": [
+        "../outside.ts"
+      ],
+      "failed_as_expected": true,
+      "errors": [
+        "Rejected parent traversal or absolute path in files.solution: '../outside.ts'"
+      ]
+    }
+  ],
+  "commands_executed": [
+    {
+      "command": "corepack yarn install --no-immutable",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node test-runner.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "expected_test_count": 15,
+  "counts": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "total": 15
+  },
+  "named_cases": [
+    {
+      "uuid": "983a1528-4ceb-45e5-8257-8ce01aceb5ed",
+      "name": "newly opened account has zero balance",
+      "ops": [
+        "open"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "e88d4ec3-c6bf-4752-8e59-5046c44e3ba7",
+      "name": "can deposit money",
+      "ops": [
+        "open",
+        [
+          "deposit",
+          100
+        ]
+      ],
+      "expected": 100,
+      "actual": 100,
+      "jest_passed": true,
+      "probe_matches": true
+    },
+    {
+      "uuid": "3d9147d4-63f4-4844-8d2b-1fee2e9a2a0d",
+      "name": "can deposit money sequentially",
+      "ops": [
+        "open",
+        [
+          "deposit",
+          100
+        ],
+        [
+          "deposit",
+          50
+        ]
+      ],
+      "expected": 150,
+      "actual": 150,
+      "jest_passed": true,
+      "probe_matches": true
+    }
+  ],
+  "learner_stub": {
+    "path": "exercises/practice/bank-account/bank-account.ts",
+    "sha256_before": "8cf8f058a0506739bbe7df34c10348d0da824ef1ded7df59a67167cf7903ca57",
+    "sha256_after": "8cf8f058a0506739bbe7df34c10348d0da824ef1ded7df59a67167cf7903ca57",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": [],
+  "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+  "stderr": "PASS ./bank-account.test.ts\n  Bank Account\n    \u2713 newly opened account has zero balance (1 ms)\n    \u2713 can deposit money\n    \u2713 can deposit money sequentially\n    \u2713 can withdraw money\n    \u2713 can withdraw money sequentially\n    \u2713 checking balance of closed account throws error (3 ms)\n    \u2713 deposit into closed account throws error\n    \u2713 withdraw from closed account throws error\n    \u2713 close already closed account throws error\n    \u2713 open already opened account throws error\n    \u2713 reopened account does not retain balance\n    \u2713 cannot withdraw more than deposited\n    \u2713 cannot withdraw negative amount (1 ms)\n    \u2713 cannot deposit negative amount\n    \u2713 changing balance directly throws error\n\nTest Suites: 1 passed, 1 total\nTests:       15 passed, 15 total\nSnapshots:   0 total\nTime:        0.325 s\nRan all test suites.\n"
+}
