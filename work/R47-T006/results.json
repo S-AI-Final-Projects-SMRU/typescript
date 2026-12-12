@@ -1,0 +1,242 @@
+{
+  "task": "R47-T006",
+  "exercise": "run-length-encoding",
+  "verification_status": "passed",
+  "behavioral_equivalence": {
+    "equivalent": true,
+    "jest_counts_match": true,
+    "passed_test_names_match": true,
+    "probe_outputs_match": true
+  },
+  "reference_verification": {
+    "approach": "regex_reference",
+    "implementation_sha256": "4b13db4c64c3bfbd9537c085e093d17256d05e26e634f35dae78e19bcae2b20e",
+    "commands_executed": [
+      {
+        "command": "corepack yarn install --no-immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node test-runner.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0,
+    "expected_test_count": 13,
+    "counts": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "total": 13
+    },
+    "passed_test_names": [
+      "empty string",
+      "single characters only are encoded without count",
+      "string with no single characters",
+      "single characters mixed with repeated characters",
+      "multiple whitespace mixed in string",
+      "lowercase characters",
+      "empty string",
+      "single characters only",
+      "string with no single characters",
+      "single characters with repeated characters",
+      "multiple whitespace mixed in string",
+      "lower case string",
+      "encode followed by decode gives original string"
+    ],
+    "probe_cases": [
+      {
+        "name": "empty string (encode)",
+        "fn": "encode",
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "probe_matches": true
+      },
+      {
+        "name": "empty string (decode)",
+        "fn": "decode",
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "probe_matches": true
+      },
+      {
+        "name": "single characters only are encoded without count",
+        "fn": "encode",
+        "input": "XYZ",
+        "expected": "XYZ",
+        "actual": "XYZ",
+        "probe_matches": true
+      },
+      {
+        "name": "string with no single characters",
+        "fn": "encode",
+        "input": "AABBBCCCC",
+        "expected": "2A3B4C",
+        "actual": "2A3B4C",
+        "probe_matches": true
+      },
+      {
+        "name": "multiple whitespace mixed in string (encode)",
+        "fn": "encode",
+        "input": "  hsqq qww  ",
+        "expected": "2 hs2q q2w2 ",
+        "actual": "2 hs2q q2w2 ",
+        "probe_matches": true
+      },
+      {
+        "name": "multiple whitespace mixed in string (decode)",
+        "fn": "decode",
+        "input": "2 hs2q q2w2 ",
+        "expected": "  hsqq qww  ",
+        "actual": "  hsqq qww  ",
+        "probe_matches": true
+      },
+      {
+        "name": "multi-digit counts (encode)",
+        "fn": "encode",
+        "input": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+        "expected": "12WB12W3B24WB",
+        "actual": "12WB12W3B24WB",
+        "probe_matches": true
+      },
+      {
+        "name": "multi-digit counts (decode)",
+        "fn": "decode",
+        "input": "12WB12W3B24WB",
+        "expected": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+        "actual": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+        "probe_matches": true
+      }
+    ],
+    "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+    "stderr": "PASS ./run-length-encoding.test.ts\n  run-length encode a string\n    \u2713 empty string (1 ms)\n    \u2713 single characters only are encoded without count\n    \u2713 string with no single characters\n    \u2713 single characters mixed with repeated characters\n    \u2713 multiple whitespace mixed in string\n    \u2713 lowercase characters\n  run-length decode a string\n    \u2713 empty string\n    \u2713 single characters only\n    \u2713 string with no single characters\n    \u2713 single characters with repeated characters\n    \u2713 multiple whitespace mixed in string\n    \u2713 lower case string\n  encode and then decode\n    \u2713 encode followed by decode gives original string\n\nTest Suites: 1 passed, 1 total\nTests:       13 passed, 13 total\nSnapshots:   0 total\nTime:        0.226 s\nRan all test suites.\n"
+  },
+  "alternative_verification": {
+    "approach": "iterative_alternative",
+    "implementation_sha256": "ab187618c3e117c59453a3b8920b326c0111426999adfcc863d50c6805a1eeec",
+    "commands_executed": [
+      {
+        "command": "corepack yarn install --no-immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node test-runner.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0,
+    "expected_test_count": 13,
+    "counts": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "total": 13
+    },
+    "passed_test_names": [
+      "empty string",
+      "single characters only are encoded without count",
+      "string with no single characters",
+      "single characters mixed with repeated characters",
+      "multiple whitespace mixed in string",
+      "lowercase characters",
+      "empty string",
+      "single characters only",
+      "string with no single characters",
+      "single characters with repeated characters",
+      "multiple whitespace mixed in string",
+      "lower case string",
+      "encode followed by decode gives original string"
+    ],
+    "probe_cases": [
+      {
+        "name": "empty string (encode)",
+        "fn": "encode",
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "probe_matches": true
+      },
+      {
+        "name": "empty string (decode)",
+        "fn": "decode",
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "probe_matches": true
+      },
+      {
+        "name": "single characters only are encoded without count",
+        "fn": "encode",
+        "input": "XYZ",
+        "expected": "XYZ",
+        "actual": "XYZ",
+        "probe_matches": true
+      },
+      {
+        "name": "string with no single characters",
+        "fn": "encode",
+        "input": "AABBBCCCC",
+        "expected": "2A3B4C",
+        "actual": "2A3B4C",
+        "probe_matches": true
+      },
+      {
+        "name": "multiple whitespace mixed in string (encode)",
+        "fn": "encode",
+        "input": "  hsqq qww  ",
+        "expected": "2 hs2q q2w2 ",
+        "actual": "2 hs2q q2w2 ",
+        "probe_matches": true
+      },
+      {
+        "name": "multiple whitespace mixed in string (decode)",
+        "fn": "decode",
+        "input": "2 hs2q q2w2 ",
+        "expected": "  hsqq qww  ",
+        "actual": "  hsqq qww  ",
+        "probe_matches": true
+      },
+      {
+        "name": "multi-digit counts (encode)",
+        "fn": "encode",
+        "input": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+        "expected": "12WB12W3B24WB",
+        "actual": "12WB12W3B24WB",
+        "probe_matches": true
+      },
+      {
+        "name": "multi-digit counts (decode)",
+        "fn": "decode",
+        "input": "12WB12W3B24WB",
+        "expected": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+        "actual": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+        "probe_matches": true
+      }
+    ],
+    "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+    "stderr": "PASS ./run-length-encoding.test.ts\n  run-length encode a string\n    \u2713 empty string (1 ms)\n    \u2713 single characters only are encoded without count\n    \u2713 string with no single characters (1 ms)\n    \u2713 single characters mixed with repeated characters\n    \u2713 multiple whitespace mixed in string\n    \u2713 lowercase characters\n  run-length decode a string\n    \u2713 empty string\n    \u2713 single characters only\n    \u2713 string with no single characters\n    \u2713 single characters with repeated characters\n    \u2713 multiple whitespace mixed in string\n    \u2713 lower case string (1 ms)\n  encode and then decode\n    \u2713 encode followed by decode gives original string\n\nTest Suites: 1 passed, 1 total\nTests:       13 passed, 13 total\nSnapshots:   0 total\nTime:        0.223 s\nRan all test suites.\n"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/run-length-encoding/run-length-encoding.ts",
+    "sha256_before": "56c85cea3d2fa37de62740a765a199d5ba8b00fb4c691ae01f1d16dd4eb2c96d",
+    "sha256_after": "56c85cea3d2fa37de62740a765a199d5ba8b00fb4c691ae01f1d16dd4eb2c96d",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": []
+}
