@@ -1,33 +1,17 @@
+// Module-private node storing direct links so pointer updates stay explicit.
 class Node<T> {
-  private value: T
-  private next: Node<T> | undefined
-  private prev: Node<T> | undefined
+  public readonly value: T
+  public next: Node<T> | undefined
+  public prev: Node<T> | undefined
 
   constructor(value: T) {
     this.value = value
   }
-
-  public getNext(): Node<T> | undefined {
-    return this.next
-  }
-
-  public setNext(newNext: Node<T> | undefined): void {
-    this.next = newNext
-  }
-
-  public getPrev(): Node<T> | undefined {
-    return this.prev
-  }
-
-  public setPrev(newPrev: Node<T> | undefined): void {
-    this.prev = newPrev
-  }
-
-  public getValue(): T {
-    return this.value
-  }
 }
 
+// Invariant: `head` is the push/pop end (`head.prev === undefined`),
+// `tail` is the unshift/shift end (`tail.next === undefined`), and removing
+// the sole remaining node resets both `head` and `tail` to `undefined`.
 export class LinkedList<T> {
   private head: Node<T> | undefined
   private tail: Node<T> | undefined
@@ -37,10 +21,10 @@ export class LinkedList<T> {
       return undefined
     }
 
-    const value = this.head.getValue()
-    this.head = this.head.getNext()
+    const value = this.head.value
+    this.head = this.head.next
     if (this.head) {
-      this.head.setPrev(undefined)
+      this.head.prev = undefined
     } else {
       this.head = this.tail = undefined
     }
@@ -51,8 +35,8 @@ export class LinkedList<T> {
   public push(value: T): void {
     if (this.head) {
       const newHead = new Node<T>(value)
-      newHead.setNext(this.head)
-      this.head.setPrev(newHead)
+      newHead.next = this.head
+      this.head.prev = newHead
       this.head = newHead
     } else {
       this.head = new Node<T>(value)
@@ -65,10 +49,10 @@ export class LinkedList<T> {
       return undefined
     }
 
-    const value = this.tail.getValue()
-    this.tail = this.tail.getPrev()
+    const value = this.tail.value
+    this.tail = this.tail.prev
     if (this.tail) {
-      this.tail.setNext(undefined)
+      this.tail.next = undefined
     } else {
       this.head = this.tail = undefined
     }
@@ -79,8 +63,8 @@ export class LinkedList<T> {
   public unshift(value: T): void {
     if (this.tail) {
       const newTail = new Node<T>(value)
-      newTail.setPrev(this.tail)
-      this.tail.setNext(newTail)
+      newTail.prev = this.tail
+      this.tail.next = newTail
       this.tail = newTail
     } else {
       this.tail = new Node<T>(value)
@@ -94,7 +78,7 @@ export class LinkedList<T> {
 
     while (this.head && element) {
       count++
-      element = element.getNext()
+      element = element.next
     }
     return count
   }
@@ -102,25 +86,25 @@ export class LinkedList<T> {
   public delete(value: T): void {
     let element = this.head
     while (element) {
-      if (element.getValue() === value) {
-        const nextNode = element.getNext()
-        const prevNode = element.getPrev()
+      if (element.value === value) {
+        const nextNode = element.next
+        const prevNode = element.prev
 
         if (nextNode) {
-          nextNode.setPrev(prevNode)
+          nextNode.prev = prevNode
         } else if (this.tail) {
-          this.tail = this.tail.getPrev()
+          this.tail = this.tail.prev
         }
 
         if (prevNode) {
-          prevNode.setNext(nextNode)
+          prevNode.next = nextNode
         } else if (this.head) {
-          this.head = this.head.getNext()
+          this.head = this.head.next
         }
 
         element = undefined
       } else {
-        element = element.getNext()
+        element = element.next
       }
     }
   }

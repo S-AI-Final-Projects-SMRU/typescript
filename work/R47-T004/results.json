@@ -1,0 +1,284 @@
+{
+  "task": "R47-T004",
+  "exercise": "linked-list",
+  "verification_status": "passed",
+  "behavioral_equivalence": {
+    "equivalent": true,
+    "jest_counts_match": true,
+    "passed_test_names_match": true,
+    "probe_outputs_match": true
+  },
+  "before_verification": {
+    "version": "before_main",
+    "reference_sha256": "c827b26acc46e9f136d8b7a21919fef497090ab5d9084ba401bc6be5a525c91f",
+    "commands_executed": [
+      {
+        "command": "corepack yarn install --no-immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node test-runner.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0,
+    "expected_test_count": 11,
+    "counts": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "total": 11
+    },
+    "passed_test_names": [
+      "add/extract elements to the end of the list with push/pop",
+      "extract elements from the beginning of the list with shift",
+      "add/extract elements from the beginning of the list with unshift/shift",
+      "unshift/pop",
+      "example",
+      "can count its elements",
+      "sets head/tail after popping last element",
+      "sets head/tail after shifting last element",
+      "deletes the element with the specified value from the list",
+      "deletes the only element",
+      "delete does not modify the list if the element is not found"
+    ],
+    "named_cases": [
+      {
+        "name": "add/extract elements to the end of the list with push/pop",
+        "ops": [
+          [
+            "push",
+            10
+          ],
+          [
+            "push",
+            20
+          ],
+          [
+            "pop"
+          ],
+          [
+            "pop"
+          ]
+        ],
+        "expected": [
+          20,
+          10
+        ],
+        "actual": [
+          20,
+          10
+        ],
+        "jest_passed": true,
+        "probe_matches": true
+      },
+      {
+        "name": "extract elements from the beginning of the list with shift",
+        "ops": [
+          [
+            "push",
+            10
+          ],
+          [
+            "push",
+            20
+          ],
+          [
+            "shift"
+          ],
+          [
+            "shift"
+          ]
+        ],
+        "expected": [
+          10,
+          20
+        ],
+        "actual": [
+          10,
+          20
+        ],
+        "jest_passed": true,
+        "probe_matches": true
+      },
+      {
+        "name": "add/extract elements from the beginning of the list with unshift/shift",
+        "ops": [
+          [
+            "unshift",
+            10
+          ],
+          [
+            "unshift",
+            20
+          ],
+          [
+            "shift"
+          ],
+          [
+            "shift"
+          ]
+        ],
+        "expected": [
+          20,
+          10
+        ],
+        "actual": [
+          20,
+          10
+        ],
+        "jest_passed": true,
+        "probe_matches": true
+      }
+    ],
+    "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+    "stderr": "PASS ./linked-list.test.ts\n  LinkedList\n    \u2713 add/extract elements to the end of the list with push/pop (2 ms)\n    \u2713 extract elements from the beginning of the list with shift\n    \u2713 add/extract elements from the beginning of the list with unshift/shift\n    \u2713 unshift/pop\n    \u2713 example (1 ms)\n    \u2713 can count its elements\n    \u2713 sets head/tail after popping last element\n    \u2713 sets head/tail after shifting last element\n    \u2713 deletes the element with the specified value from the list\n    \u2713 deletes the only element\n    \u2713 delete does not modify the list if the element is not found\n\nTest Suites: 1 passed, 1 total\nTests:       11 passed, 11 total\nSnapshots:   0 total\nTime:        0.486 s\nRan all test suites.\n"
+  },
+  "after_verification": {
+    "version": "after_refactored",
+    "reference_sha256": "0e3de8d76f7b335574d7013c5f3ea32b1f89c2d581e0f338002f9c026d33e8bd",
+    "commands_executed": [
+      {
+        "command": "corepack yarn install --no-immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node test-runner.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0,
+    "expected_test_count": 11,
+    "counts": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "total": 11
+    },
+    "passed_test_names": [
+      "add/extract elements to the end of the list with push/pop",
+      "extract elements from the beginning of the list with shift",
+      "add/extract elements from the beginning of the list with unshift/shift",
+      "unshift/pop",
+      "example",
+      "can count its elements",
+      "sets head/tail after popping last element",
+      "sets head/tail after shifting last element",
+      "deletes the element with the specified value from the list",
+      "deletes the only element",
+      "delete does not modify the list if the element is not found"
+    ],
+    "named_cases": [
+      {
+        "name": "add/extract elements to the end of the list with push/pop",
+        "ops": [
+          [
+            "push",
+            10
+          ],
+          [
+            "push",
+            20
+          ],
+          [
+            "pop"
+          ],
+          [
+            "pop"
+          ]
+        ],
+        "expected": [
+          20,
+          10
+        ],
+        "actual": [
+          20,
+          10
+        ],
+        "jest_passed": true,
+        "probe_matches": true
+      },
+      {
+        "name": "extract elements from the beginning of the list with shift",
+        "ops": [
+          [
+            "push",
+            10
+          ],
+          [
+            "push",
+            20
+          ],
+          [
+            "shift"
+          ],
+          [
+            "shift"
+          ]
+        ],
+        "expected": [
+          10,
+          20
+        ],
+        "actual": [
+          10,
+          20
+        ],
+        "jest_passed": true,
+        "probe_matches": true
+      },
+      {
+        "name": "add/extract elements from the beginning of the list with unshift/shift",
+        "ops": [
+          [
+            "unshift",
+            10
+          ],
+          [
+            "unshift",
+            20
+          ],
+          [
+            "shift"
+          ],
+          [
+            "shift"
+          ]
+        ],
+        "expected": [
+          20,
+          10
+        ],
+        "actual": [
+          20,
+          10
+        ],
+        "jest_passed": true,
+        "probe_matches": true
+      }
+    ],
+    "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+    "stderr": "PASS ./linked-list.test.ts\n  LinkedList\n    \u2713 add/extract elements to the end of the list with push/pop (2 ms)\n    \u2713 extract elements from the beginning of the list with shift\n    \u2713 add/extract elements from the beginning of the list with unshift/shift\n    \u2713 unshift/pop\n    \u2713 example\n    \u2713 can count its elements\n    \u2713 sets head/tail after popping last element\n    \u2713 sets head/tail after shifting last element (1 ms)\n    \u2713 deletes the element with the specified value from the list\n    \u2713 deletes the only element\n    \u2713 delete does not modify the list if the element is not found\n\nTest Suites: 1 passed, 1 total\nTests:       11 passed, 11 total\nSnapshots:   0 total\nTime:        0.434 s\nRan all test suites.\n"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/linked-list/linked-list.ts",
+    "sha256_before": "73a610240c50ea68115916952caea682f30fc98b43916afa3f8ed9135b887e4c",
+    "sha256_after": "73a610240c50ea68115916952caea682f30fc98b43916afa3f8ed9135b887e4c",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": []
+}
