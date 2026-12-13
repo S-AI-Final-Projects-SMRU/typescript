@@ -1,0 +1,219 @@
+{
+  "task": "R47-T003",
+  "exercise": "list-ops",
+  "verification_status": "passed",
+  "mutation_summary": {
+    "target": "Cons.append",
+    "mutation": "return other (instead of other.foldl((result, item) => result.push(item), this))",
+    "rejected_by_named_case": "empty list to list",
+    "minimal_diagnostic_input": "List.create(1).append(List.create())"
+  },
+  "original_verification": {
+    "label": "original_reference",
+    "reference_sha256": "fc8cbc9a4eebc8116a34ad604c679a98983fc9a354b0c3909c27e1ce72bbd8ae",
+    "commands_executed": [
+      {
+        "command": "corepack yarn install --no-immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node test-runner.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node --input-type=module -e <ts.transpileModule + Node ESM probe>",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0,
+    "expected_test_count": 21,
+    "counts": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "total": 21
+    },
+    "failed_test_names": [],
+    "probe_cases": [
+      {
+        "name": "empty lists",
+        "left": [],
+        "right": [],
+        "expected": [],
+        "actual": [],
+        "matches_expected": true
+      },
+      {
+        "name": "list to empty list",
+        "left": [],
+        "right": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "actual": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "matches_expected": true
+      },
+      {
+        "name": "empty list to list",
+        "left": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "right": [],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "actual": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "matches_expected": true
+      },
+      {
+        "name": "minimal diagnostic (Cons.append(Null))",
+        "left": [
+          1
+        ],
+        "right": [],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1
+        ],
+        "matches_expected": true
+      }
+    ],
+    "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+    "stderr": "PASS ./list-ops.test.ts\n  append entries to a list and return the new list\n    \u2713 empty lists (1 ms)\n    \u2713 list to empty list\n    \u2713 empty list to list\n    \u2713 non-empty lists\n  concatenate lists and lists of lists into new list\n    \u2713 empty list\n    \u2713 list of lists\n  filter list returning only values that satisfy the filter function\n    \u2713 empty list\n    \u2713 non empty list\n  returns the length of a list\n    \u2713 empty list\n    \u2713 non-empty list\n  returns a list of elements whose values equal the list value transformed by the mapping function\n    \u2713 empty list\n    \u2713 non-empty list\n  folds (reduces) the given list from the left with a function\n    \u2713 empty list\n    \u2713 direction independent function applied to non-empty list\n    \u2713 direction dependent function applied to non-empty list\n  folds (reduces) the given list from the right with a function\n    \u2713 empty list\n    \u2713 direction independent function applied to non-empty list\n    \u2713 direction dependent function applied to non-empty list\n  reverse the elements of a list\n    \u2713 empty list\n    \u2713 non-empty list\n    \u2713 list of lists is not flattened (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       21 passed, 21 total\nSnapshots:   0 total\nTime:        0.237 s\nRan all test suites.\n"
+  },
+  "mutant_verification": {
+    "label": "cons_append_mutant",
+    "reference_sha256": "e1b1ee9aad35e8719a6b9c97674383156f55d2e19a7a3fe4351dc35f8eba1c49",
+    "commands_executed": [
+      {
+        "command": "corepack yarn install --no-immutable",
+        "exit_code": 0
+      },
+      {
+        "command": "corepack yarn node test-runner.mjs",
+        "exit_code": 253
+      },
+      {
+        "command": "corepack yarn node --input-type=module -e <ts.transpileModule + Node ESM probe>",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 253,
+    "expected_test_count": 21,
+    "counts": {
+      "passed": 18,
+      "failed": 3,
+      "skipped": 0,
+      "total": 21
+    },
+    "failed_test_names": [
+      "empty list to list",
+      "non-empty lists",
+      "list of lists"
+    ],
+    "probe_cases": [
+      {
+        "name": "empty lists",
+        "left": [],
+        "right": [],
+        "expected": [],
+        "actual": [],
+        "matches_expected": true
+      },
+      {
+        "name": "list to empty list",
+        "left": [],
+        "right": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "actual": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "matches_expected": true
+      },
+      {
+        "name": "empty list to list",
+        "left": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "right": [],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "actual": [],
+        "matches_expected": false
+      },
+      {
+        "name": "minimal diagnostic (Cons.append(Null))",
+        "left": [
+          1
+        ],
+        "right": [],
+        "expected": [
+          1
+        ],
+        "actual": [],
+        "matches_expected": false
+      }
+    ],
+    "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+    "stderr": "FAIL ./list-ops.test.ts\n  append entries to a list and return the new list\n    \u2713 empty lists\n    \u2713 list to empty list\n    \u2715 empty list to list (1 ms)\n    \u2715 non-empty lists\n  concatenate lists and lists of lists into new list\n    \u2713 empty list\n    \u2715 list of lists\n  filter list returning only values that satisfy the filter function\n    \u2713 empty list\n    \u2713 non empty list\n  returns the length of a list\n    \u2713 empty list\n    \u2713 non-empty list\n  returns a list of elements whose values equal the list value transformed by the mapping function\n    \u2713 empty list\n    \u2713 non-empty list\n  folds (reduces) the given list from the left with a function\n    \u2713 empty list\n    \u2713 direction independent function applied to non-empty list\n    \u2713 direction dependent function applied to non-empty list\n  folds (reduces) the given list from the right with a function\n    \u2713 empty list\n    \u2713 direction independent function applied to non-empty list (1 ms)\n    \u2713 direction dependent function applied to non-empty list\n  reverse the elements of a list\n    \u2713 empty list\n    \u2713 non-empty list\n    \u2713 list of lists is not flattened\n\n  \u25cf append entries to a list and return the new list \u203a empty list to list\n\n    expect(received).toEqual(expected) // deep equality\n\n    - Expected  - 13\n    + Received  +  1\n\n    @@ -1,10 +1,6 @@\n    - Cons {\n    -   \"next\": Cons {\n    -     \"next\": Cons {\n    -       \"next\": Cons {\n    -         \"next\": Object {\n    + Object {\n        \"append\": [Function append],\n        \"concatenate\": [Function concatenate],\n        \"filter\": [Function filter],\n        \"foldl\": [Function foldl],\n        \"foldr\": [Function foldr],\n    @@ -14,14 +10,6 @@\n        \"map\": [Function map],\n        \"next\": [Circular],\n        \"push\": [Function push],\n        \"reverse\": [Function reverse],\n        \"value\": undefined,\n    -         },\n    -         \"value\": 4,\n    -       },\n    -       \"value\": 3,\n    -     },\n    -     \"value\": 2,\n    -   },\n    -   \"value\": 1,\n      }\n\n    \u001b[0m \u001b[90m 76 |\u001b[39m     \u001b[36mconst\u001b[39m list1 \u001b[33m=\u001b[39m \u001b[33mList\u001b[39m\u001b[33m.\u001b[39mcreate(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m)\n     \u001b[90m 77 |\u001b[39m     \u001b[36mconst\u001b[39m list2 \u001b[33m=\u001b[39m \u001b[33mList\u001b[39m\u001b[33m.\u001b[39mcreate\u001b[33m<\u001b[39m\u001b[33mnumber\u001b[39m\u001b[33m>\u001b[39m()\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m     expect(list1\u001b[33m.\u001b[39mappend(list2))\u001b[33m.\u001b[39mtoEqual(list1)\n     \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 79 |\u001b[39m   })\n     \u001b[90m 80 |\u001b[39m\n     \u001b[90m 81 |\u001b[39m   it(\u001b[32m'non-empty lists'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\u001b[0m\n\n      at Object.toEqual (list-ops.test.ts:78:33)\n\n  \u25cf append entries to a list and return the new list \u203a non-empty lists\n\n    Expected to see the following values: [1,2,2,3,4,5], actual: [2,3,4,5]\n\n    \u001b[0m \u001b[90m 82 |\u001b[39m     \u001b[36mconst\u001b[39m list1 \u001b[33m=\u001b[39m \u001b[33mList\u001b[39m\u001b[33m.\u001b[39mcreate(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\n     \u001b[90m 83 |\u001b[39m     \u001b[36mconst\u001b[39m list2 \u001b[33m=\u001b[39m \u001b[33mList\u001b[39m\u001b[33m.\u001b[39mcreate(\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m)\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m     expect(list1\u001b[33m.\u001b[39mappend(list2))\u001b[33m.\u001b[39mtoHaveValues(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m)\n     \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 85 |\u001b[39m   })\n     \u001b[90m 86 |\u001b[39m })\n     \u001b[90m 87 |\u001b[39m\u001b[0m\n\n      at Object.toHaveValues (list-ops.test.ts:84:33)\n\n  \u25cf concatenate lists and lists of lists into new list \u203a list of lists\n\n    Expected to see the following values: [1,2,3,4,5,6], actual: [4,5,6]\n\n    \u001b[0m \u001b[90m  99 |\u001b[39m     \u001b[36mconst\u001b[39m list4 \u001b[33m=\u001b[39m \u001b[33mList\u001b[39m\u001b[33m.\u001b[39mcreate(\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[35m6\u001b[39m)\n     \u001b[90m 100 |\u001b[39m     \u001b[36mconst\u001b[39m listOfLists \u001b[33m=\u001b[39m \u001b[33mList\u001b[39m\u001b[33m.\u001b[39mcreate(list2\u001b[33m,\u001b[39m list3\u001b[33m,\u001b[39m list4)\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m     expect(list1\u001b[33m.\u001b[39mconcatenate(listOfLists))\u001b[33m.\u001b[39mtoHaveValues(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[35m6\u001b[39m)\n     \u001b[90m     |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 102 |\u001b[39m   })\n     \u001b[90m 103 |\u001b[39m })\n     \u001b[90m 104 |\u001b[39m\u001b[0m\n\n      at Object.toHaveValues (list-ops.test.ts:101:44)\n\nTest Suites: 1 failed, 1 total\nTests:       3 failed, 18 passed, 21 total\nSnapshots:   0 total\nTime:        0.246 s\nRan all test suites.\n"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/list-ops/list-ops.ts",
+    "sha256_before": "5f2346f46902634cd38d681e687b8e21e637007979e8c015e011aba5e04cf616",
+    "sha256_after": "5f2346f46902634cd38d681e687b8e21e637007979e8c015e011aba5e04cf616",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": []
+}
