@@ -1,0 +1,206 @@
+{
+  "task": "R47-T009",
+  "exercise": "two-fer",
+  "verification_status": "passed",
+  "resolved_paths": {
+    "solution": "two-fer.ts",
+    "test": "two-fer.test.ts",
+    "example": ".meta/proof.ci.ts"
+  },
+  "named_cases": [
+    {
+      "name": "no name given",
+      "input": null,
+      "expected": "One for you, one for me.",
+      "actual": "One for you, one for me.",
+      "matches_expected": true
+    },
+    {
+      "name": "a name given",
+      "input": "Alice",
+      "expected": "One for Alice, one for me.",
+      "actual": "One for Alice, one for me.",
+      "matches_expected": true
+    },
+    {
+      "name": "another name given",
+      "input": "Bob",
+      "expected": "One for Bob, one for me.",
+      "actual": "One for Bob, one for me.",
+      "matches_expected": true
+    }
+  ],
+  "scenarios": {
+    "real_reference": {
+      "expected_outcome": "exit 0 and 3/3 tests passing",
+      "scenario_passed": true,
+      "scenario": "real_reference",
+      "commands_executed": [
+        {
+          "command": "corepack yarn install --no-immutable",
+          "exit_code": 0
+        },
+        {
+          "command": "corepack yarn node test-runner.mjs",
+          "exit_code": 0
+        },
+        {
+          "command": "corepack yarn node --input-type=module -e <ts.transpileModule probe>",
+          "exit_code": 0
+        }
+      ],
+      "child_exit_code": 0,
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "total": 3
+      },
+      "assertion_results": [
+        {
+          "title": "no name given",
+          "status": "passed"
+        },
+        {
+          "title": "a name given",
+          "status": "passed"
+        },
+        {
+          "title": "another name given",
+          "status": "passed"
+        }
+      ],
+      "probe_result": [
+        "One for you, one for me.",
+        "One for Alice, one for me.",
+        "One for Bob, one for me."
+      ],
+      "cleaned_up": true,
+      "hashes_before": {
+        "two-fer.ts": "c867da632735a960f92342144a2cc9a7dee907caa04719f31db4b2fe1926acfd",
+        "two-fer.test.ts": "b9c1ffaf149249105b597b29fd5c75d076d0117370391271c5e6930fcb9a0fcd",
+        ".meta/config.json": "cbe83872718a0b5fb97fb592a6fb2a936c0972001fe4d844c0c518ddb8ca2c30",
+        ".meta/proof.ci.ts": "42a24ec1ada84bce7529133e2b4756c15980a6800cfc2598432de49d2387729d",
+        ".meta/tests.toml": "d154d2087dde3ed4b716ca83c596efe9fd6abb056defadf8541f86b3e5a220ad"
+      },
+      "hashes_after": {
+        "two-fer.ts": "c867da632735a960f92342144a2cc9a7dee907caa04719f31db4b2fe1926acfd",
+        "two-fer.test.ts": "b9c1ffaf149249105b597b29fd5c75d076d0117370391271c5e6930fcb9a0fcd",
+        ".meta/config.json": "cbe83872718a0b5fb97fb592a6fb2a936c0972001fe4d844c0c518ddb8ca2c30",
+        ".meta/proof.ci.ts": "42a24ec1ada84bce7529133e2b4756c15980a6800cfc2598432de49d2387729d",
+        ".meta/tests.toml": "d154d2087dde3ed4b716ca83c596efe9fd6abb056defadf8541f86b3e5a220ad"
+      },
+      "hashes_unchanged": true,
+      "unexpected_errors": [],
+      "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+      "stderr": "PASS ./two-fer.test.ts\n  TwoFer\n    \u2713 no name given (1 ms)\n    \u2713 a name given\n    \u2713 another name given\n\nTest Suites: 1 passed, 1 total\nTests:       3 passed, 3 total\nSnapshots:   0 total\nTime:        0.212 s\nRan all test suites.\nTest results written to: jest-results.json\n"
+    },
+    "failing_reference": {
+      "expected_outcome": "non-zero exit code and 3 failed tests propagated",
+      "scenario_passed": true,
+      "scenario": "failing_reference",
+      "commands_executed": [
+        {
+          "command": "corepack yarn install --no-immutable",
+          "exit_code": 0
+        },
+        {
+          "command": "corepack yarn node test-runner.mjs",
+          "exit_code": 253
+        }
+      ],
+      "child_exit_code": 253,
+      "counts": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "total": 3
+      },
+      "assertion_results": [
+        {
+          "title": "no name given",
+          "status": "failed"
+        },
+        {
+          "title": "a name given",
+          "status": "failed"
+        },
+        {
+          "title": "another name given",
+          "status": "failed"
+        }
+      ],
+      "probe_result": null,
+      "cleaned_up": true,
+      "hashes_before": {
+        "two-fer.ts": "c867da632735a960f92342144a2cc9a7dee907caa04719f31db4b2fe1926acfd",
+        "two-fer.test.ts": "b9c1ffaf149249105b597b29fd5c75d076d0117370391271c5e6930fcb9a0fcd",
+        ".meta/config.json": "cbe83872718a0b5fb97fb592a6fb2a936c0972001fe4d844c0c518ddb8ca2c30",
+        ".meta/proof.ci.ts": "42a24ec1ada84bce7529133e2b4756c15980a6800cfc2598432de49d2387729d",
+        ".meta/tests.toml": "d154d2087dde3ed4b716ca83c596efe9fd6abb056defadf8541f86b3e5a220ad"
+      },
+      "hashes_after": {
+        "two-fer.ts": "c867da632735a960f92342144a2cc9a7dee907caa04719f31db4b2fe1926acfd",
+        "two-fer.test.ts": "b9c1ffaf149249105b597b29fd5c75d076d0117370391271c5e6930fcb9a0fcd",
+        ".meta/config.json": "cbe83872718a0b5fb97fb592a6fb2a936c0972001fe4d844c0c518ddb8ca2c30",
+        ".meta/proof.ci.ts": "42a24ec1ada84bce7529133e2b4756c15980a6800cfc2598432de49d2387729d",
+        ".meta/tests.toml": "d154d2087dde3ed4b716ca83c596efe9fd6abb056defadf8541f86b3e5a220ad"
+      },
+      "hashes_unchanged": true,
+      "unexpected_errors": [],
+      "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+      "stderr": "FAIL ./two-fer.test.ts\n  TwoFer\n    \u2715 no name given (2 ms)\n    \u2715 a name given\n    \u2715 another name given\n\n  \u25cf TwoFer \u203a no name given\n\n    expect(received).toEqual(expected) // deep equality\n\n    Expected: \"One for you, one for me.\"\n    Received: \"One for nobody, one for me.\"\n\n    \u001b[0m \u001b[90m  5 |\u001b[39m   it(\u001b[32m'no name given'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n     \u001b[90m  6 |\u001b[39m     \u001b[36mconst\u001b[39m expected \u001b[33m=\u001b[39m \u001b[32m'One for you, one for me.'\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  7 |\u001b[39m     expect(twoFer())\u001b[33m.\u001b[39mtoEqual(expected)\n     \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m  8 |\u001b[39m   })\n     \u001b[90m  9 |\u001b[39m\n     \u001b[90m 10 |\u001b[39m   it(\u001b[32m'a name given'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\u001b[0m\n\n      at Object.toEqual (two-fer.test.ts:7:22)\n\n  \u25cf TwoFer \u203a a name given\n\n    expect(received).toEqual(expected) // deep equality\n\n    Expected: \"One for Alice, one for me.\"\n    Received: \"One for nobody, one for me.\"\n\n    \u001b[0m \u001b[90m 10 |\u001b[39m   it(\u001b[32m'a name given'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n     \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m expected \u001b[33m=\u001b[39m \u001b[32m'One for Alice, one for me.'\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     expect(twoFer(\u001b[32m'Alice'\u001b[39m))\u001b[33m.\u001b[39mtoEqual(expected)\n     \u001b[90m    |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 13 |\u001b[39m   })\n     \u001b[90m 14 |\u001b[39m\n     \u001b[90m 15 |\u001b[39m   it(\u001b[32m'another name given'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\u001b[0m\n\n      at Object.toEqual (two-fer.test.ts:12:29)\n\n  \u25cf TwoFer \u203a another name given\n\n    expect(received).toEqual(expected) // deep equality\n\n    Expected: \"One for Bob, one for me.\"\n    Received: \"One for nobody, one for me.\"\n\n    \u001b[0m \u001b[90m 15 |\u001b[39m   it(\u001b[32m'another name given'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n     \u001b[90m 16 |\u001b[39m     \u001b[36mconst\u001b[39m expected \u001b[33m=\u001b[39m \u001b[32m'One for Bob, one for me.'\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m     expect(twoFer(\u001b[32m'Bob'\u001b[39m))\u001b[33m.\u001b[39mtoEqual(expected)\n     \u001b[90m    |\u001b[39m                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 18 |\u001b[39m   })\n     \u001b[90m 19 |\u001b[39m })\n     \u001b[90m 20 |\u001b[39m\u001b[0m\n\n      at Object.toEqual (two-fer.test.ts:17:27)\n\nTest Suites: 1 failed, 1 total\nTests:       3 failed, 3 total\nSnapshots:   0 total\nTime:        0.216 s\nRan all test suites.\nTest results written to: jest-results.json\n"
+    },
+    "empty_test_selection": {
+      "expected_outcome": "0 total tests reported in Jest JSON and rejected by runner",
+      "zero_test_rejected": true,
+      "scenario_passed": true,
+      "scenario": "empty_test_selection",
+      "commands_executed": [
+        {
+          "command": "corepack yarn install --no-immutable",
+          "exit_code": 0
+        },
+        {
+          "command": "corepack yarn node test-runner.mjs",
+          "exit_code": 253
+        }
+      ],
+      "child_exit_code": 253,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "assertion_results": [],
+      "probe_result": null,
+      "cleaned_up": true,
+      "hashes_before": {
+        "two-fer.ts": "c867da632735a960f92342144a2cc9a7dee907caa04719f31db4b2fe1926acfd",
+        "two-fer.test.ts": "b9c1ffaf149249105b597b29fd5c75d076d0117370391271c5e6930fcb9a0fcd",
+        ".meta/config.json": "cbe83872718a0b5fb97fb592a6fb2a936c0972001fe4d844c0c518ddb8ca2c30",
+        ".meta/proof.ci.ts": "42a24ec1ada84bce7529133e2b4756c15980a6800cfc2598432de49d2387729d",
+        ".meta/tests.toml": "d154d2087dde3ed4b716ca83c596efe9fd6abb056defadf8541f86b3e5a220ad"
+      },
+      "hashes_after": {
+        "two-fer.ts": "c867da632735a960f92342144a2cc9a7dee907caa04719f31db4b2fe1926acfd",
+        "two-fer.test.ts": "b9c1ffaf149249105b597b29fd5c75d076d0117370391271c5e6930fcb9a0fcd",
+        ".meta/config.json": "cbe83872718a0b5fb97fb592a6fb2a936c0972001fe4d844c0c518ddb8ca2c30",
+        ".meta/proof.ci.ts": "42a24ec1ada84bce7529133e2b4756c15980a6800cfc2598432de49d2387729d",
+        ".meta/tests.toml": "d154d2087dde3ed4b716ca83c596efe9fd6abb056defadf8541f86b3e5a220ad"
+      },
+      "hashes_unchanged": true,
+      "unexpected_errors": [],
+      "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+      "stderr": "FAIL ./two-fer.test.ts\n  \u25cf Test suite failed to run\n\n    Your test suite must contain at least one test.\n\n      at onResult (.yarn/__virtual__/@jest-core-virtual-0903728216/9/Users/iossamriddhi25/.yarn/berry/cache/@jest-core-npm-29.7.0-cef60d74c4-10.zip/node_modules/@jest/core/build/TestScheduler.js:133:18)\n      at ../../../../../../../../Users/iossamriddhi25/.yarn/berry/cache/emittery-npm-0.13.1-cb6cd1bb03-10.zip/node_modules/emittery/index.js:363:13\n          at Array.map (<anonymous>)\n      at Emittery.emit (../../../../../../../../Users/iossamriddhi25/.yarn/berry/cache/emittery-npm-0.13.1-cb6cd1bb03-10.zip/node_modules/emittery/index.js:361:23)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.205 s\nRan all test suites.\nTest results written to: jest-results.json\n"
+    }
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "checker_errors": []
+}
