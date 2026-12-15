@@ -1,0 +1,129 @@
+{
+  "task": "R47-T005",
+  "exercise": "rna-transcription",
+  "verification_status": "passed",
+  "measurement_note": "Environment-specific batched Node/V8 per-call measurements (not proof of theoretical complexity); process startup and TypeScript compilation are separated from algorithm execution, and no speedup is claimed.",
+  "commands_executed": [
+    {
+      "command": "corepack yarn install --no-immutable",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node test-runner.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "corepack yarn node --input-type=module -e <ts.transpileModule correctness + batched timing>",
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "expected_test_count": 8,
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "total": 8
+  },
+  "named_cases": [
+    {
+      "name": "transcribes cytosine to guanine",
+      "input": "C",
+      "expected": "G",
+      "actual": "G",
+      "matches": true
+    },
+    {
+      "name": "transcribes guanine to cytosine",
+      "input": "G",
+      "expected": "C",
+      "actual": "C",
+      "matches": true
+    },
+    {
+      "name": "transcribes adenine to uracil",
+      "input": "A",
+      "expected": "U",
+      "actual": "U",
+      "matches": true
+    }
+  ],
+  "startup_and_compile_ms": {
+    "transpile_ms": 15.638500000000008,
+    "import_ms": 0.4960829999999987
+  },
+  "size_measurements": [
+    {
+      "size_nucleotides": 1,
+      "input_length": 1,
+      "output_length": 1,
+      "calls_per_sample": 5000,
+      "repetitions": 7,
+      "verified_all_batches": true,
+      "samples_per_call_ms": [
+        4.688e-05,
+        2.718e-05,
+        4.082e-05,
+        3.785e-05,
+        3.192e-05,
+        0.00013482,
+        7.295e-05
+      ],
+      "median_per_call_ms": 4.082e-05,
+      "median_per_call_ns": 40.82
+    },
+    {
+      "size_nucleotides": 12,
+      "input_length": 12,
+      "output_length": 12,
+      "calls_per_sample": 5000,
+      "repetitions": 7,
+      "verified_all_batches": true,
+      "samples_per_call_ms": [
+        0.00073768,
+        0.00012373,
+        0.00012062,
+        0.00012889,
+        0.00012572,
+        0.00013854,
+        0.00014538
+      ],
+      "median_per_call_ms": 0.00012889,
+      "median_per_call_ns": 128.89
+    },
+    {
+      "size_nucleotides": 120,
+      "input_length": 120,
+      "output_length": 120,
+      "calls_per_sample": 5000,
+      "repetitions": 7,
+      "verified_all_batches": true,
+      "samples_per_call_ms": [
+        0.00094822,
+        0.00096129,
+        0.00097801,
+        0.00097453,
+        0.00100734,
+        0.00102095,
+        0.00099678
+      ],
+      "median_per_call_ms": 0.00097801,
+      "median_per_call_ns": 978.01
+    }
+  ],
+  "learner_stub": {
+    "path": "exercises/practice/rna-transcription/rna-transcription.ts",
+    "sha256_before": "f6909e931ef8fd92b17d8d1c64a9251438c348dff34dccc7392f9c7f57db61dc",
+    "sha256_after": "f6909e931ef8fd92b17d8d1c64a9251438c348dff34dccc7392f9c7f57db61dc",
+    "unchanged": true
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.14.0",
+    "corepack": "0.36.0",
+    "yarn": "4.5.1"
+  },
+  "errors": [],
+  "stdout": "[tests] tsc: \u2705, tstyche: \u274c, jest: \u2705, \n[tests] tsc (compile)\n[tests] tstyche (implementation tests)\n",
+  "stderr": "PASS ./rna-transcription.test.ts\n  Transcriptor\n    \u2713 transcribes cytosine to guanine (1 ms)\n    \u2713 transcribes guanine to cytosine\n    \u2713 transcribes adenine to uracil\n    \u2713 transcribes thymine to adenine\n    \u2713 transcribes all dna nucleotides to their rna complements (1 ms)\n    \u2713 correctly handles invalid input (1 ms)\n    \u2713 correctly handles completely invalid input (1 ms)\n    \u2713 correctly handles partially invalid input\n\nTest Suites: 1 passed, 1 total\nTests:       8 passed, 8 total\nSnapshots:   0 total\nTime:        0.256 s\nRan all test suites.\n"
+}
